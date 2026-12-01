@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* ==============================
+   GLOBAL BASE STYLES
+================================ */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C5A059;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #C5A059;
+    color: #000000;
+  }
+}
+
+/* ==============================
+   CUSTOM THEME VARIABLES
+================================ */
+
+:root {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #1A1A1A;
+  --bg-card: rgba(0, 0, 0, 0.25);
+  --border-color: rgba(255, 255, 255, 0.15);
+
+  --text-primary: #E5E7EB;
+  --text-secondary: #A1A1AA;
+
+  --accent-gold: #C5A059;
+}
+
+/* LIGHT THEME */
+
+.light {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --border-color: rgba(0, 0, 0, 0.1);
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+
+  --accent-gold: #B48226;
+}
+
+/* ==============================
+   CUSTOM ANIMATIONS
+================================ */
+
+@keyframes blueprintSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-blueprint-spin {
+  animation: blueprintSpin 8s linear infinite;
+}
+
+/* ==============================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+================================ */
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
