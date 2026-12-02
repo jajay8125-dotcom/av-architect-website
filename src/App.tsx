@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import AdminFeedbackPanel from './components/AdminFeedbackPanel';
+const AdminFeedbackPanel = lazy(() => import('./components/AdminFeedbackPanel'));
 import { ContactSection } from './components/ContactSection';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
@@ -87,7 +87,11 @@ export default function App() {
   // Private admin feedback page
   // Open /admin/feedback in the browser
   if (window.location.pathname === '/admin/feedback') {
-    return <AdminFeedbackPanel />;
+    return (
+      <Suspense fallback={<div className='min-h-screen flex items-center justify-center'>Loading admin panel...</div>}>
+        <AdminFeedbackPanel />
+      </Suspense>
+    );
   }
 
   return (

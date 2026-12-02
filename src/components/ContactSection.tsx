@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 
 import {
   ContactFormData,
@@ -205,6 +205,22 @@ Please let me know the next steps and estimated quotation.`
       return;
     }
 
+    if (formData.preferredContact === 'whatsapp') {
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      setSubmitSuccess('WhatsApp opened. Please review and send your enquiry.');
+      setSubmitError(false);
+      setIsSubmitting(false);
+      return;
+    }
+
+    if (formData.preferredContact === 'call') {
+      window.location.href = 'tel:+919053854135';
+      setSubmitSuccess('Opening phone dialer...');
+      setSubmitError(false);
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
       const formPayload = new FormData();
 
@@ -233,15 +249,11 @@ Please let me know the next steps and estimated quotation.`
           body: formPayload,
         });
       } catch {
-        // API unavailable: navigate to WhatsApp.
-        window.location.assign(whatsappUrl);
-        return;
+        throw new Error('Unable to connect to the contact server. Please try again.');
       }
 
-      // Static hosting or unavailable API.
       if (response.status === 404 || response.status === 405) {
-        window.location.assign(whatsappUrl);
-        return;
+        throw new Error('Contact API is unavailable. Please try again later.');
       }
 
       let data: { message?: string; error?: string } = {};

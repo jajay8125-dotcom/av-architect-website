@@ -15,7 +15,7 @@ import minimalistDuplex from '../assets/images/minimalist_duplex_facade_17853148
 import luxuryBathroom from '../assets/images/luxury_master_bathroom_1785314929683.jpg';
 
 const images = import.meta.glob(
-  '../assets/images/**/*.{png,jpg,jpeg,webp}',
+  '../assets/images/**/*.{jpg,jpeg,webp}',
   {
     eager: true,
     query: '?url',
@@ -26,7 +26,7 @@ const images = import.meta.glob(
 const findImage = (name: string, folder?: string) => {
   const entries = Object.entries(images);
 
-  const result = entries.find(([path]) => {
+  const matches = entries.filter(([path]) => {
     const pathLower = path.toLowerCase();
     const nameLower = name.toLowerCase();
 
@@ -35,6 +35,10 @@ const findImage = (name: string, folder?: string) => {
       (!folder || pathLower.includes(folder.toLowerCase()))
     );
   });
+
+  const result =
+    matches.find(([path]) => path.toLowerCase().endsWith('.webp')) ||
+    matches.find(([path]) => /\.(jpg|jpeg)$/i.test(path));
 
   return result?.[1] || '';
 };
