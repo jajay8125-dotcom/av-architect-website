@@ -1,4 +1,4 @@
-﻿import { createRemoteJWKSet, jwtVerify } from "jose";
+import { createRemoteJWKSet, jwtVerify } from "jose";
 
 const PROJECT_ID = "dogwood-anvil-z1ttq";
 
@@ -11,10 +11,10 @@ export async function verifyAdminRequest(authorization?: string) {
     return null;
   }
 
-  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const adminEmail = process.env.ADMIN_EMAIL_PUBLIC?.trim().toLowerCase();
 
   if (!adminEmail) {
-    throw new Error("ADMIN_EMAIL environment variable is missing");
+    throw new Error("ADMIN_EMAIL_PUBLIC environment variable is missing");
   }
 
   try {
