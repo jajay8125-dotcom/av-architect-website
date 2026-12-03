@@ -3,6 +3,7 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
+  sendEmailVerification,
   User,
 } from 'firebase/auth';
 import { Check, RefreshCw, Star, X, LogOut } from 'lucide-react';
@@ -44,6 +45,7 @@ const AdminFeedbackPanel: React.FC = () => {
   const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
+  const [verificationSending, setVerificationSending] = useState(false);
 
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -86,6 +88,24 @@ const AdminFeedbackPanel: React.FC = () => {
     }
   };
 
+  // Resend Firebase verification email
+  const handleResendVerification = async () => {
+    if (!auth.currentUser) return;
+
+    try {
+      setVerificationSending(true);
+      setError('');
+      setSuccess('');
+
+      await sendEmailVerification(auth.currentUser);
+
+      setSuccess('Verification email sent. Please check your inbox and spam folder.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not send verification email.');
+    } finally {
+      setVerificationSending(false);
+    }
+  };
   // Logout
   const handleLogout = async () => {
     try {
@@ -345,6 +365,17 @@ const AdminFeedbackPanel: React.FC = () => {
             <p className="text-xs text-[#8A8378] mt-2 break-all">
               Signed in as: {user.email}
             </p>
+
+            {!user.emailVerified && (
+              <button
+                type="button"
+                onClick={handleResendVerification}
+                disabled={verificationSending}
+                className="mt-3 text-sm font-semibold text-[#A8895B] underline disabled:opacity-50"
+              >
+                {verificationSending ? 'Sending...' : 'Resend Verification Email'}
+              </button>
+            )}
           </div>
 
           <div className="flex flex-wrap gap-2">
