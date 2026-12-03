@@ -192,6 +192,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               Consultation
             </span>
           </button>
+          {/* Admin Login Button */}
+          <a
+            href="/admin/feedback"
+            className="px-4 py-2 bg-[#1C1C1A] text-[#F5F1E8] border border-[#A8895B] text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-[#A8895B] hover:text-white transition-all shadow-sm"
+          >
+            Admin Login
+          </a>
         </div>
 
         {/* Mobile Menu */}
@@ -244,6 +251,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               <ChevronRight className="w-4 h-4 text-[#A8895B]" />
             </button>
           ))}
+
+          {/* Mobile Admin Login */}
+          <a
+            href="/admin/feedback"
+            onClick={() => setMobileMenuOpen(false)}
+            className="w-full flex items-center justify-center py-3 mt-3 bg-[#1C1C1A] text-[#F5F1E8] border border-[#A8895B] rounded-lg text-sm font-bold uppercase tracking-wider hover:bg-[#A8895B] transition-colors"
+          >
+            Admin Login
+          </a>
 
           {/* Mobile Social Links */}
           <div className="pt-3 pb-2 flex items-center justify-around border-t border-[#A8895B]/25 text-[#4F4B45]">
