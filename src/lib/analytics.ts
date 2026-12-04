@@ -29,8 +29,9 @@ export const initGA = () => {
   // Initialize dataLayer
   window.dataLayer = window.dataLayer || [];
 
+  // Google Analytics standard gtag function
   window.gtag = function (...args: any[]) {
-    window.dataLayer!.push(args);
+    window.dataLayer!.push(arguments);
   };
 
   window.gtag('js', new Date());
