@@ -22,9 +22,19 @@ export const FloatingWhatsApp: React.FC = () => {
     };
   }, [openTooltip]);
 
-  // Toggle popup manually
+  // Toggle popup and track WhatsApp icon clicks
   const handleToggle = () => {
-    setOpenTooltip((previous) => !previous);
+    const willOpen = !openTooltip;
+
+    if (willOpen) {
+      trackEvent(
+        'whatsapp_widget_open',
+        'Contact',
+        'Floating WhatsApp Icon'
+      );
+    }
+
+    setOpenTooltip(willOpen);
   };
 
   // Close popup
