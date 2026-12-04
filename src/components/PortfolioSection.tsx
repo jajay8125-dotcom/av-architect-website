@@ -47,10 +47,10 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
       descriptionMeta?.getAttribute('content') || '';
 
     const portfolioTitle =
-      'Architectural Design Portfolio | 2D Floor Plans & 3D Elevations | AV Architect';
+      'AV Architect | 2D Plans & 3D Elevations in Hisar';
 
     const portfolioDescription =
-      'Explore AV Architect portfolio featuring 2D house floor plans, 3D house elevations, bungalow designs, exterior architecture and interior visualization. Based in Hisar, Haryana, India.';
+      'AV Architect provides 2D house plans, 3D elevations and interior design in Hisar, Haryana. Explore our residential design portfolio.';
 
     document.title = portfolioTitle;
 
